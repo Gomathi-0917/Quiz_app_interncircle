@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+                const SizedBox(height: 16),
+                for (int i = 0; i < q.options.length; i++) optionTile(q, i),
+                // Step 5: feedback message
+                if (answered)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, bottom: 8),
+                    child: Text(
+                      selected == q.answerIndex
+                          ? 'Correct! Well done.'
+                          : 'Wrong! Correct answer: ${q.options[q.answerIndex]}',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: selected == q.answerIndex ? green : red,
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton(
+                    onPressed: answered ? next : null,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF7F5AF0),
+                      foregroundColor: Colors.white,
+                      disabledBackgroundColor: const Color(0xFFD9D2F5),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(26),
+                      ),
+                    ),
+                    child: Text(
+                      isLast ? 'See results' : 'Next',
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget optionTile(Question q, int i) {
+    final answered = selected != null;
+    Color bg = Colors.white;
+    Color border = const Color(0xFFE6E0FA);
+    Color text = const Color(0xFF2B2550);
+    IconData? icon;
+
+    if (answered) {
+      if (i == q.answerIndex) {
+        bg = green.withAlpha(40);
+        border = green;
+        icon = Icons.check_circle;
+      } else if (i == selected) {
+        bg = red.withAlpha(40);
+        border = red;
+        icon = Icons.cancel;
+      } else {
+        text = Colors.black38;
+      }
+    }
+
+    return GestureDetector(
+      onTap: () => answer(i),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(14),
